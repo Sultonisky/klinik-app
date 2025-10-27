@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../widget/sidebar.dart';
 
 class Beranda extends StatelessWidget {
   const Beranda({super.key});
@@ -6,7 +7,7 @@ class Beranda extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      drawer: Drawer(),
+      drawer: Drawer(child: Sidebar()),
       appBar: AppBar(title: const Text("Beranda")),
       body: const Center(
         child: Text(

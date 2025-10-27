@@ -12,47 +12,56 @@ class Sidebar extends StatelessWidget {
       child: ListView(
         padding: EdgeInsets.zero,
         children: [
-          UserAccountsDrawerHeader(
+          const UserAccountsDrawerHeader(
             accountName: Text("Admin"),
             accountEmail: Text("admin@admin.com"),
+            currentAccountPicture: CircleAvatar(
+              backgroundColor: Colors.white,
+              child: Icon(Icons.person, color: Colors.blue, size: 40),
+            ),
           ),
           ListTile(
-            leading: Icon(Icons.home),
-            title: Text("Beranda"),
+            leading: const Icon(Icons.home),
+            title: const Text("Beranda"),
             onTap: () {
               Navigator.push(
                 context,
-                MaterialPageRoute(builder: (context) => Beranda()),
+                MaterialPageRoute(builder: (context) => const Beranda()),
               );
             },
           ),
           ListTile(
-            leading: Icon(Icons.accessible),
-            title: Text("Poli"),
+            leading: const Icon(Icons.local_hospital),
+            title: const Text("Poli"),
             onTap: () {
               Navigator.push(
                 context,
-                MaterialPageRoute(builder: (context) => PoliPage()),
+                MaterialPageRoute(builder: (context) => const PoliPage()),
               );
             },
           ),
           ListTile(
-            leading: Icon(Icons.people),
-            title: Text("Pegawai"),
-            onTap: () {},
+            leading: const Icon(Icons.people),
+            title: const Text("Pegawai"),
+            onTap: () {
+              // Arahkan ke halaman Pegawai (belum diimplementasikan)
+            },
           ),
           ListTile(
-            leading: Icon(Icons.account_box_sharp),
-            title: Text("Pasien"),
-            onTap: () {},
+            leading: const Icon(Icons.account_box),
+            title: const Text("Pasien"),
+            onTap: () {
+              // Arahkan ke halaman Pasien (belum diimplementasikan)
+            },
           ),
+          const Divider(),
           ListTile(
-            leading: Icon(Icons.logout_rounded),
-            title: Text("Keluar"),
+            leading: const Icon(Icons.logout, color: Colors.red),
+            title: const Text("Keluar", style: TextStyle(color: Colors.red)),
             onTap: () {
               Navigator.pushAndRemoveUntil(
                 context,
-                MaterialPageRoute(builder: (context) => Login()),
+                MaterialPageRoute(builder: (context) => const Login()),
                 (Route<dynamic> route) => false,
               );
             },
